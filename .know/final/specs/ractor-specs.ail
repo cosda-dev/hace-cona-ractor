@@ -1,0 +1,46 @@
+# CONA://ractor.v1/specs — Ractor Primitives SDK Technical Specification
+
+## Required Cargo.toml
+```toml
+[package]
+name = "hace-sdk-ractor"
+version = "0.1.0"
+edition = "2021"
+description = "Ractor Primitives SDK — RAC Plane Primitive Layer"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"
+tokio = { version = "1", features = ["full"] }
+```
+
+## Key Traits & Types
+
+### RactorPrimitive
+```rust
+pub trait RactorPrimitive {
+    fn init(config: RuntimeConfig) -> Result<(), RactorError> where Self: Sized;
+    fn execute(ctx: RactorContext, msg: RactorMessage) -> Result<RactorResponse, RactorError>;
+    fn snapshot() -> Snapshot;
+    fn shutdown();
+}
+```
+
+### Primitive Wrappers
+- `AtumWrapper` — `LocalActorRuntime` (spawn_actor, bind_memory, schedule, hook)
+- `SalvoWrapper` — `BoundaryGateway` (accept, translate_identity, apply_filter, forward)
+- `KhonsuWrapper` — `Lifecycle` (create, suspend, resume, migrate)
+- `ZenithWrapper` — `ConsensusPrimitive` (propose, vote, commit, generate_proof)
+
+### Transport
+- `Transport` trait (send/recv/stream)
+- `QuicTransport` — needs implementation (currently stub)
+
+## Build & Test
+```bash
+cargo build -p hace-sdk-ractor
+cargo test -p hace-sdk-ractor
+```
+
+## Status
+- Source complete, missing Cargo.toml + tests

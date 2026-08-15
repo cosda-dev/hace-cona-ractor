@@ -1,0 +1,30 @@
+# CONA://ractor.v1/research — Ractor Primitives SDK Research
+
+## Current State
+
+### Files Present
+- `src/lib.rs` — Core traits + 4 primitive wrappers + transport + contract + adapter
+- `src/primitive/atum/actor.rs` — `LocalActorRuntime` + `AtumWrapper`
+- `src/primitive/salvo/gateway.rs` — `BoundaryGateway` + `SalvoWrapper`
+- `src/primitive/khonsu/lifecycle.rs` — `Lifecycle` + `KhonsuWrapper`
+- `src/primitive/zenith/state.rs` — `ConsensusPrimitive` + `ZenithWrapper`
+- `src/transport/quic/client.rs` — `Transport` trait + `QuicTransport` (stub)
+
+### Missing
+- **No `Cargo.toml`** — not buildable standalone
+- **Not in workspace** — `sdk/Cargo.toml` doesn't include it
+- **No tests** — no `tests/` directory
+- **No `.know/`** until now
+
+### Canonical Primitives
+1. **Atum** — Local actor: mailbox, shared memory, deterministic exec, hookpoints
+2. **Khonsu** — Lifecycle: create/suspend/resume/migrate
+3. **Salvo** — Boundary: QUIC/WS/TLS, identity mapping, filter
+4. **Zenith** — Consensus: propose/vote/commit/proof (stub DEADBEEF)
+
+## Required for Crystallization
+1. Add `Cargo.toml` with proper deps
+2. Add to `sdk/Cargo.toml` workspace
+3. Add `tests/rota_ractor.rs`
+4. Implement `QuicTransport` (not stub)
+5. Add `ASI` seal after tests pass

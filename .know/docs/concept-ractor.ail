@@ -1,0 +1,49 @@
+# CONA://ractor.v1 — Ractor Primitives SDK (Concept)
+
+## Role
+
+Ractor = **FEM specialization / RAC-plane primitive layer** — foundational runtime primitives for the RAC (Remote Actor Communication) plane.
+
+> "The Primitive Layer for RAC Plane Extensions" — provides wrappers for Atum, Salvo, Zenith, Khonsu.
+
+## Architecture
+
+```text
+RAC Plane
+│
+├── Atum  ── Local Actor Runtime
+│   ├── Shared memory
+│   ├── Actor mailbox
+│   ├── Deterministic execution
+│   └── Hookpoints
+│
+├── Khonsu ── Lifecycle Primitive
+│   ├── Create / suspend / resume / migrate
+│   └── Actor lifecycle & migration
+│
+├── Salvo ── Boundary Gateway
+│   ├── QUIC / WebSocket / TLS
+│   ├── Identity mapping
+│   └── Boundary gate
+│
+└── Zenith ── Consensus Primitive
+    ├── State sync
+    ├── Agreement logic
+    └── Proof generation (DEADBEEF stub)
+```
+
+## Primitives (lib.rs)
+
+- `RactorPrimitive` trait: `init/execute/snapshot/shutdown`
+- `RuntimeConfig`, `RactorContext`, `RactorMessage`, `RactorResponse`, `Snapshot`, `RactorError`
+- Modules: `primitive/{atum, salvo, zenith, khonsu}`, `transport/quic`, `contract/...`, `adapter/...`
+
+## Status
+
+- **Source complete** — well-structured primitives
+- **Missing `Cargo.toml`** — not buildable standalone
+- **Not in workspace** — needs manifest
+
+## Canonical Role
+
+Ractor = FEM specialization for RAC primitives. Base layer for `sdk/runinfer` (Ractor + Mactor + Router).

@@ -1,0 +1,27 @@
+# CONA://ractor.v1/ASI — Ractor Primitives Artifact Seal Information
+
+## Artifact Identity
+
+| Field    | Value |
+|----------|-------|
+| Name     | `hace-sdk-ractor` |
+| Cipher   | `CONA://ractor.v1` |
+| Version  | `0.1.0` |
+| Layer    | RAC Plane Primitives |
+| Type     | SDK Rust crate |
+
+## SEAL — Seal Information
+
+- Seal Type: `UNSEALED` (missing Cargo.toml)
+- Canonical Basis: `sdk/ractor/src/` (source complete)
+- Validation: None (not buildable)
+- Build: `cargo build` — **FAILS** (no Cargo.toml)
+
+## Status
+**UNSEALED** — Requires Cargo.toml + workspace integration + tests
+
+## Required for Seal
+- [ ] `Cargo.toml` with proper dependencies
+- [ ] Added to `sdk/Cargo.toml` workspace
+- [ ] Unit tests (`tests/rota_ractor.rs`)
+- [ ] `QuicTransport` implementation (not stub)

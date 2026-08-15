@@ -1,0 +1,26 @@
+# CONA://ractor.v1/FAN — Ractor Primitives Artifact Name
+
+## Artifact
+- Name: `hace-sdk-ractor`
+- Cipher: `CONA://ractor.v1`
+- Description: Ractor Primitives SDK — RAC Plane Primitive Layer
+- Authors: CSA, CTO
+- License: Era 5
+- Version: 0.1.0 (missing Cargo.toml)
+
+## FAN Schema
+```text
+hace-sdk-ractor
+├── name           := "hace-sdk-ractor"
+├── cipher         := "CONA://ractor.v1"
+├── actors         := [Atum, Khonsu, Salvo, Zenith]
+├── transports     := [QUIC]
+├── contracts      := [message, envelope, capability]
+└── adapters       := [racid, racex, raco]
+```
+
+## Dependencies (Required)
+- `serde`, `thiserror`, `tokio`
+
+## Status
+**Source complete, missing Cargo.toml + tests**
