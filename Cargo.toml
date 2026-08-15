@@ -1,0 +1,19 @@
+[package]
+name = "hace-sdk-ractor"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "hace-sdk-ractor: FEM runtime primitive SDK — Ractor (Actor + Runtime + Operation) for RAC plane"
+authors = ["CSA", "CTO"]
+
+[features]
+default = ["std"]
+std = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"
+
+[lib]
+name = "hace_sdk_ractor"
+path = "src/lib.rs"

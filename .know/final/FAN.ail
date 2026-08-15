@@ -3,24 +3,30 @@
 ## Artifact
 - Name: `hace-sdk-ractor`
 - Cipher: `CONA://ractor.v1`
-- Description: Ractor Primitives SDK — RAC Plane Primitive Layer
+- Description: Ractor Primitives SDK — FEM runtime primitive for RAC plane extensions
 - Authors: CSA, CTO
 - License: Era 5
-- Version: 0.1.0 (missing Cargo.toml)
+- Version: 0.1.0 (Cargo.toml added — P0 Refactor)
+
+## Semantic Lock
+- **Domain**: FEM runtime primitive (execution layer)
+- **Role**: Ractor = Actor + Runtime + Operation primitive for RAC plane
+- **Boundary**: No inference backend implementation (delegates to sdk/fim + executor-*)
+- **Not**: Mactor (inference), Runinfer (composition), FIM (inference module)
 
 ## FAN Schema
 ```text
 hace-sdk-ractor
-├── name           := "hace-sdk-ractor"
-├── cipher         := "CONA://ractor.v1"
-├── actors         := [Atum, Khonsu, Salvo, Zenith]
-├── transports     := [QUIC]
-├── contracts      := [message, envelope, capability]
-└── adapters       := [racid, racex, raco]
+├── name        := "hace-sdk-ractor"
+├── cipher      := "CONA://ractor.v1"
+├── role        := FEM runtime primitive
+├── modules     := [primitive, transport]
+├── sub-modules := [atum, khonsu, salvo, zenith, quic]
+└── contract    := [message, envelope, capability]
 ```
 
 ## Dependencies (Required)
-- `serde`, `thiserror`, `tokio`
+- `serde`, `thiserror`
 
 ## Status
-**Source complete, missing Cargo.toml + tests**
+**COMPLETE**: Source + Cargo.toml + tests present. Locked as FEM runtime primitive per CGE P0 Refactor.
